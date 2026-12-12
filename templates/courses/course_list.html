@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}{% if LANGUAGE_CODE == 'uk' %}Вивчай програмування — LinguaLab{% else %}Изучай программирование — LinguaLab{% endif %}{% endblock %}
+{% block title %}{% if LANGUAGE_CODE == 'uk' %}Вивчай програмування — LinguaLab{% elif LANGUAGE_CODE == 'en' %}Learn to code — LinguaLab{% else %}Изучай программирование — LinguaLab{% endif %}{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
-    <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПЛАТФОРМА ДЛЯ ТИХ, ХТО СТВОРЮЄ{% else %}ПЛАТФОРМА ДЛЯ ТЕХ, КТО СОЗДАЁТ{% endif %}</span>
-    <h1>{% if LANGUAGE_CODE == 'uk' %}Пиши код.<br><span>Створюй майбутнє.</span>{% else %}Пиши код.<br><span>Создавай будущее.</span>{% endif %}</h1>
-    <p>{% if LANGUAGE_CODE == 'uk' %}Практичні курси з мов програмування — від першого рядка коду до власних проєктів.{% else %}Практические курсы по языкам программирования — от первой строки кода до собственных проектов.{% endif %}</p>
-    <a class="button button-primary" href="#courses">{% if LANGUAGE_CODE == 'uk' %}Знайти свій курс{% else %}Найти свой курс{% endif %}<span>↓</span></a>
-    <div class="hero-proof"><span class="proof-stars">★★★★★</span>{% if LANGUAGE_CODE == 'uk' %}Вчися у власному темпі{% else %}Учись в своём темпе{% endif %}</div>
+    <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПЛАТФОРМА ДЛЯ ТИХ, ХТО СТВОРЮЄ{% elif LANGUAGE_CODE == 'en' %}A PLATFORM FOR BUILDERS{% else %}ПЛАТФОРМА ДЛЯ ТЕХ, КТО СОЗДАЁТ{% endif %}</span>
+    <h1>{% if LANGUAGE_CODE == 'uk' %}Пиши код.<br><span>Створюй майбутнє.</span>{% elif LANGUAGE_CODE == 'en' %}Write code.<br><span>Build the future.</span>{% else %}Пиши код.<br><span>Создавай будущее.</span>{% endif %}</h1>
+    <p>{% if LANGUAGE_CODE == 'uk' %}Практичні курси з мов програмування — від першого рядка коду до власних проєктів.{% elif LANGUAGE_CODE == 'en' %}Hands-on programming courses — from your first line of code to projects of your own.{% else %}Практические курсы по языкам программирования — от первой строки кода до собственных проектов.{% endif %}</p>
+    <a class="button button-primary" href="#courses">{% if LANGUAGE_CODE == 'uk' %}Знайти свій курс{% elif LANGUAGE_CODE == 'en' %}Find your course{% else %}Найти свой курс{% endif %}<span>↓</span></a>
+    <div class="hero-proof"><span class="proof-stars">★★★★★</span>{% if LANGUAGE_CODE == 'uk' %}Вчися у власному темпі{% elif LANGUAGE_CODE == 'en' %}Learn at your own pace{% else %}Учись в своём темпе{% endif %}</div>
   </div>
-  <div class="hero-art" aria-label="Пример кода Python">
+  <div class="hero-art" aria-label="{% if LANGUAGE_CODE == 'en' %}Python code example{% else %}Пример кода Python{% endif %}">
     <div class="code-window">
       <div class="window-title"><span class="window-dots"><i></i><i></i><i></i></span><span>first_program.py</span></div>
       <pre><code><span class="code-purple">def</span> <span class="code-blue">build_future</span>():
@@ -18,7 +18,7 @@
     <span class="code-purple">return</span> skills
 
 <span class="code-yellow">print</span>(build_future())</code></pre>
-      <div class="code-status"><span>●</span> {% if LANGUAGE_CODE == 'uk' %}Виконується{% else %}Выполняется{% endif %}<span class="code-status-right">Python 3</span></div>
+      <div class="code-status"><span>●</span> {% if LANGUAGE_CODE == 'uk' %}Виконується{% elif LANGUAGE_CODE == 'en' %}Running{% else %}Выполняется{% endif %}<span class="code-status-right">Python 3</span></div>
     </div>
     <div class="floating-tag tag-python">Python <span>01</span></div>
     <div class="floating-tag tag-js">JavaScript <span>02</span></div>
@@ -27,45 +27,45 @@
   <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
 </section>
 
-<section class="stats-strip" aria-label="{% if LANGUAGE_CODE == 'uk' %}Статистика курсів{% else %}Статистика курсов{% endif %}">
-  <div class="stat"><strong>{{ total_courses }}</strong><span>{% if LANGUAGE_CODE == 'uk' %}практичних курсів{% else %}практических курсов{% endif %}</span></div>
-  <div class="stat"><strong>{{ total_languages }}</strong><span>{% if LANGUAGE_CODE == 'uk' %}мов програмування{% else %}языков программирования{% endif %}</span></div>
-  <div class="stat"><strong>100%</strong><span>{% if LANGUAGE_CODE == 'uk' %}фокус на практиці{% else %}фокус на практике{% endif %}</span></div>
+<section class="stats-strip" aria-label="{% if LANGUAGE_CODE == 'uk' %}Статистика курсів{% elif LANGUAGE_CODE == 'en' %}Course statistics{% else %}Статистика курсов{% endif %}">
+  <div class="stat"><strong>{{ total_courses }}</strong><span>{% if LANGUAGE_CODE == 'uk' %}практичних курсів{% elif LANGUAGE_CODE == 'en' %}hands-on courses{% else %}практических курсов{% endif %}</span></div>
+  <div class="stat"><strong>{{ total_languages }}</strong><span>{% if LANGUAGE_CODE == 'uk' %}мов програмування{% elif LANGUAGE_CODE == 'en' %}programming languages{% else %}языков программирования{% endif %}</span></div>
+  <div class="stat"><strong>100%</strong><span>{% if LANGUAGE_CODE == 'uk' %}фокус на практиці{% elif LANGUAGE_CODE == 'en' %}focused on practice{% else %}фокус на практике{% endif %}</span></div>
 </section>
 
 <section class="catalog" id="courses">
   <div class="section-heading">
-    <div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ОБИРАЙ НАПРЯМОК{% else %}ВЫБИРАЙ НАПРАВЛЕНИЕ{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Знайди свій наступний крок{% else %}Найди свой следующий шаг{% endif %}</h2><p>{% if LANGUAGE_CODE == 'uk' %}Обери мову, рівень і починай створювати.{% else %}Выбери язык, уровень и начинай создавать.{% endif %}</p></div>
-    <a class="create-link" href="{% url 'courses:create' %}">＋ {% if LANGUAGE_CODE == 'uk' %}Новий курс{% else %}Новый курс{% endif %}</a>
+    <div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ОБИРАЙ НАПРЯМОК{% elif LANGUAGE_CODE == 'en' %}PICK A PATH{% else %}ВЫБИРАЙ НАПРАВЛЕНИЕ{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Знайди свій наступний крок{% elif LANGUAGE_CODE == 'en' %}Find your next step{% else %}Найди свой следующий шаг{% endif %}</h2><p>{% if LANGUAGE_CODE == 'uk' %}Обери мову, рівень і починай створювати.{% elif LANGUAGE_CODE == 'en' %}Choose a language and level, then start building.{% else %}Выбери язык, уровень и начинай создавать.{% endif %}</p></div>
+    <a class="create-link" href="{% url 'courses:create' %}">＋ {% if LANGUAGE_CODE == 'uk' %}Новий курс{% elif LANGUAGE_CODE == 'en' %}New course{% else %}Новый курс{% endif %}</a>
   </div>
 
   <form class="course-filters" method="get" action="{% url 'courses:list' %}">
-    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="{% if LANGUAGE_CODE == 'uk' %}Пошук за курсом або мовою...{% else %}Поиск по курсу или языку...{% endif %}" aria-label="{% if LANGUAGE_CODE == 'uk' %}Пошук курсів{% else %}Поиск курсов{% endif %}"></label>
-    <label class="select-filter"><span>{% if LANGUAGE_CODE == 'uk' %}Мова{% else %}Язык{% endif %}</span><select name="language"><option value="">{% if LANGUAGE_CODE == 'uk' %}Усі мови{% else %}Все языки{% endif %}</option>{% for value, label in languages %}<option value="{{ value }}" {% if selected_language == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-    <label class="select-filter"><span>{% if LANGUAGE_CODE == 'uk' %}Рівень{% else %}Уровень{% endif %}</span><select name="level"><option value="">{% if LANGUAGE_CODE == 'uk' %}Будь-який{% else %}Любой{% endif %}</option>{% for value, label in levels %}<option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>{% if value == 'beginner' %}{% if LANGUAGE_CODE == 'uk' %}Початковий{% else %}Начальный{% endif %}{% elif value == 'intermediate' %}{% if LANGUAGE_CODE == 'uk' %}Середній{% else %}Средний{% endif %}{% else %}{% if LANGUAGE_CODE == 'uk' %}Просунутий{% else %}Продвинутый{% endif %}{% endif %}</option>{% endfor %}</select></label>
-    <button class="filter-submit" type="submit">{% if LANGUAGE_CODE == 'uk' %}Знайти{% else %}Найти{% endif %}</button>
-    {% if query or selected_language or selected_level %}<a class="clear-filters" href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Скинути{% else %}Сбросить{% endif %}</a>{% endif %}
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="{% if LANGUAGE_CODE == 'uk' %}Пошук за курсом або мовою...{% elif LANGUAGE_CODE == 'en' %}Search courses or languages...{% else %}Поиск по курсу или языку...{% endif %}" aria-label="{% if LANGUAGE_CODE == 'uk' %}Пошук курсів{% elif LANGUAGE_CODE == 'en' %}Search courses{% else %}Поиск курсов{% endif %}"></label>
+    <label class="select-filter"><span>{% if LANGUAGE_CODE == 'uk' %}Мова{% elif LANGUAGE_CODE == 'en' %}Language{% else %}Язык{% endif %}</span><select name="language"><option value="">{% if LANGUAGE_CODE == 'uk' %}Усі мови{% elif LANGUAGE_CODE == 'en' %}All languages{% else %}Все языки{% endif %}</option>{% for value, label in languages %}<option value="{{ value }}" {% if selected_language == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label class="select-filter"><span>{% if LANGUAGE_CODE == 'uk' %}Рівень{% elif LANGUAGE_CODE == 'en' %}Level{% else %}Уровень{% endif %}</span><select name="level"><option value="">{% if LANGUAGE_CODE == 'uk' %}Будь-який{% elif LANGUAGE_CODE == 'en' %}Any level{% else %}Любой{% endif %}</option>{% for value, label in levels %}<option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>{% if value == 'beginner' %}{% if LANGUAGE_CODE == 'uk' %}Початковий{% elif LANGUAGE_CODE == 'en' %}Beginner{% else %}Начальный{% endif %}{% elif value == 'intermediate' %}{% if LANGUAGE_CODE == 'uk' %}Середній{% elif LANGUAGE_CODE == 'en' %}Intermediate{% else %}Средний{% endif %}{% else %}{% if LANGUAGE_CODE == 'uk' %}Просунутий{% elif LANGUAGE_CODE == 'en' %}Advanced{% else %}Продвинутый{% endif %}{% endif %}</option>{% endfor %}</select></label>
+    <button class="filter-submit" type="submit">{% if LANGUAGE_CODE == 'uk' %}Знайти{% elif LANGUAGE_CODE == 'en' %}Search{% else %}Найти{% endif %}</button>
+    {% if query or selected_language or selected_level %}<a class="clear-filters" href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Скинути{% elif LANGUAGE_CODE == 'en' %}Clear{% else %}Сбросить{% endif %}</a>{% endif %}
   </form>
 
-  <div class="results-line"><span>{% if LANGUAGE_CODE == 'uk' %}КАТАЛОГ КУРСІВ{% else %}КАТАЛОГ КУРСОВ{% endif %}</span><span>{{ courses|length }} {% if LANGUAGE_CODE == 'uk' %}результатів{% else %}результатов{% endif %}</span></div>
+  <div class="results-line"><span>{% if LANGUAGE_CODE == 'uk' %}КАТАЛОГ КУРСІВ{% elif LANGUAGE_CODE == 'en' %}COURSE CATALOG{% else %}КАТАЛОГ КУРСОВ{% endif %}</span><span>{{ courses|length }} {% if LANGUAGE_CODE == 'uk' %}результатів{% elif LANGUAGE_CODE == 'en' %}results{% else %}результатов{% endif %}</span></div>
   {% if courses %}
   <div class="course-grid">
     {% for course in courses %}
     <article class="course-card">
       <div class="card-top">
         <span class="course-icon">{{ course.subject|slice:":2" }}</span>
-        <span class="level-pill level-{{ course.level }}">{% if course.level == 'beginner' %}{% if LANGUAGE_CODE == 'uk' %}Початковий{% else %}Начальный{% endif %}{% elif course.level == 'intermediate' %}{% if LANGUAGE_CODE == 'uk' %}Середній{% else %}Средний{% endif %}{% else %}{% if LANGUAGE_CODE == 'uk' %}Просунутий{% else %}Продвинутый{% endif %}{% endif %}</span>
+        <span class="level-pill level-{{ course.level }}">{% if course.level == 'beginner' %}{% if LANGUAGE_CODE == 'uk' %}Початковий{% elif LANGUAGE_CODE == 'en' %}Beginner{% else %}Начальный{% endif %}{% elif course.level == 'intermediate' %}{% if LANGUAGE_CODE == 'uk' %}Середній{% elif LANGUAGE_CODE == 'en' %}Intermediate{% else %}Средний{% endif %}{% else %}{% if LANGUAGE_CODE == 'uk' %}Просунутий{% elif LANGUAGE_CODE == 'en' %}Advanced{% else %}Продвинутый{% endif %}{% endif %}</span>
       </div>
-      <div class="card-subject">{{ course.subject }} <span>·</span> {% if LANGUAGE_CODE == 'uk' %}програмування{% else %}программирование{% endif %}</div>
+      <div class="card-subject">{{ course.subject }} <span>·</span> {% if LANGUAGE_CODE == 'uk' %}програмування{% elif LANGUAGE_CODE == 'en' %}programming{% else %}программирование{% endif %}</div>
       <h3><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h3>
       <p>{{ course.description|truncatewords:24 }}</p>
-      <div class="card-meta"><span>◷ &nbsp;{{ course.duration_hours }} {% if LANGUAGE_CODE == 'uk' %}годин{% else %}часов{% endif %}</span><span>▤ &nbsp;{{ course.outline.splitlines|length }} {% if LANGUAGE_CODE == 'uk' %}уроків{% else %}уроков{% endif %}</span></div>
-      <a class="card-link" href="{{ course.get_absolute_url }}">{% if LANGUAGE_CODE == 'uk' %}Переглянути програму{% else %}Смотреть программу{% endif %}<span>→</span></a>
+      <div class="card-meta"><span>◷ &nbsp;{{ course.duration_hours }} {% if LANGUAGE_CODE == 'uk' %}годин{% elif LANGUAGE_CODE == 'en' %}hours{% else %}часов{% endif %}</span><span>▤ &nbsp;{{ course.outline.splitlines|length }} {% if LANGUAGE_CODE == 'uk' %}уроків{% elif LANGUAGE_CODE == 'en' %}lessons{% else %}уроков{% endif %}</span></div>
+      <a class="card-link" href="{{ course.get_absolute_url }}">{% if LANGUAGE_CODE == 'uk' %}Переглянути програму{% elif LANGUAGE_CODE == 'en' %}View course outline{% else %}Смотреть программу{% endif %}<span>→</span></a>
     </article>
     {% endfor %}
   </div>
   {% else %}
-  <div class="empty-state"><span class="empty-icon">⌕</span><h3>{% if LANGUAGE_CODE == 'uk' %}Курсів не знайдено{% else %}Курсы не найдены{% endif %}</h3><p>{% if LANGUAGE_CODE == 'uk' %}Зміни запит або фільтри — тут лише курси з програмування.{% else %}Измени запрос или фильтры — здесь только курсы по программированию.{% endif %}</p><a class="button button-primary" href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Показати всі курси{% else %}Показать все курсы{% endif %}</a></div>
+  <div class="empty-state"><span class="empty-icon">⌕</span><h3>{% if LANGUAGE_CODE == 'uk' %}Курсів не знайдено{% elif LANGUAGE_CODE == 'en' %}No courses found{% else %}Курсы не найдены{% endif %}</h3><p>{% if LANGUAGE_CODE == 'uk' %}Зміни запит або фільтри — тут лише курси з програмування.{% elif LANGUAGE_CODE == 'en' %}Try changing your search or filters. This catalog is all about programming.{% else %}Измени запрос или фильтры — здесь только курсы по программированию.{% endif %}</p><a class="button button-primary" href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Показати всі курси{% elif LANGUAGE_CODE == 'en' %}Show all courses{% else %}Показать все курсы{% endif %}</a></div>
   {% endif %}
 </section>
 {% endblock %}

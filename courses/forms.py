@@ -32,6 +32,21 @@ class CourseForm(forms.ModelForm):
             self.fields["outline"].help_text = "Додайте по одному уроку або темі в рядок."
             self.fields["code_example"].label = "Приклад коду"
             self.fields["code_example"].help_text = "Необов'язковий приклад коду для сторінки курсу."
+        elif language_code == "en":
+            self.fields["title"].label = "Course title"
+            self.fields["subject"].label = "Programming language"
+            self.fields["level"].label = "Difficulty"
+            self.fields["level"].choices = [
+                ("beginner", "Beginner"),
+                ("intermediate", "Intermediate"),
+                ("advanced", "Advanced"),
+            ]
+            self.fields["duration_hours"].label = "Duration (hours)"
+            self.fields["description"].label = "Description"
+            self.fields["outline"].label = "Course outline"
+            self.fields["outline"].help_text = "Add one lesson or topic per line."
+            self.fields["code_example"].label = "Code example"
+            self.fields["code_example"].help_text = "Optional code sample shown on the course page."
         else:
             self.fields["title"].label = "Название курса"
             self.fields["subject"].label = "Язык программирования"
@@ -51,14 +66,22 @@ class CourseForm(forms.ModelForm):
         self.fields["title"].widget.attrs["placeholder"] = (
             "Наприклад, Python для початківців"
             if language_code == "uk"
+            else "For example, Python for beginners"
+            if language_code == "en"
             else "Например, Python для начинающих"
         )
         self.fields["duration_hours"].initial = 6
         self.fields["code_example"].widget.attrs["placeholder"] = (
-            'print("Привіт, світе!")' if language_code == "uk" else 'print("Привет, мир!")'
+            'print("Привіт, світе!")'
+            if language_code == "uk"
+            else 'print("Hello, world!")'
+            if language_code == "en"
+            else 'print("Привет, мир!")'
         )
         self.fields["description"].widget.attrs["placeholder"] = (
             "Які навички здобудуть учні?"
             if language_code == "uk"
+            else "What will students learn?"
+            if language_code == "en"
             else "Какие навыки получат ученики?"
         )

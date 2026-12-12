@@ -1,6 +1,6 @@
 # LinguaLab
 
-LinguaLab is a bilingual Django learning platform focused exclusively on programming languages. The interface is available in Russian and Ukrainian; learners can search courses, filter by programming language and difficulty, view lesson plans and code examples, and publish their own programming course.
+LinguaLab is a Django learning platform focused exclusively on programming languages. The interface is available in Russian, Ukrainian, and English; learners can search courses, filter by programming language and difficulty, view lesson plans and code examples, and publish their own programming course.
 
 The starter catalog includes Python, C, JavaScript, Java, C++, and SQL. Courses can also cover C#, TypeScript, Go, Rust, PHP, Ruby, Swift, or Kotlin.
 

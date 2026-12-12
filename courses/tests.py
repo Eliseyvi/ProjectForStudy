@@ -79,6 +79,27 @@ class CourseCatalogTests(TestCase):
         self.assertContains(response, "Мова програмування")
         self.assertNotContains(response, "Англійська")
 
+    def test_english_interface_is_available_on_catalog_and_course_form(self):
+        response = self.client.get(reverse("courses:list"), HTTP_ACCEPT_LANGUAGE="en")
+        self.assertContains(response, "Write code.")
+        self.assertContains(response, "Find your next step")
+        self.assertContains(response, "All languages")
+        self.assertContains(response, "EN</option>", html=False)
+
+        response = self.client.get(reverse("courses:create"), HTTP_ACCEPT_LANGUAGE="en")
+        self.assertContains(response, "Create a course")
+        self.assertContains(response, "Programming language")
+        self.assertContains(response, "Course outline")
+
+    def test_english_interface_is_available_on_course_detail(self):
+        response = self.client.get(
+            self.python_course.get_absolute_url(),
+            HTTP_ACCEPT_LANGUAGE="en",
+        )
+        self.assertContains(response, "Back to courses")
+        self.assertContains(response, "Course outline")
+        self.assertContains(response, "Your first code")
+
     def test_course_form_rejects_non_programming_subjects(self):
         response = self.client.post(
             reverse("courses:create"),

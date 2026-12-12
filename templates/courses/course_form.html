@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{% if LANGUAGE_CODE == 'uk' %}Створити курс з програмування — LinguaLab{% else %}Создать курс по программированию — LinguaLab{% endif %}{% endblock %}
+{% block title %}{% if LANGUAGE_CODE == 'uk' %}Створити курс з програмування — LinguaLab{% elif LANGUAGE_CODE == 'en' %}Create a programming course — LinguaLab{% else %}Создать курс по программированию — LinguaLab{% endif %}{% endblock %}
 {% block content %}
 <section class="form-wrap">
-  <a class="back-link" href="{% url 'courses:list' %}">← {% if LANGUAGE_CODE == 'uk' %}До каталогу{% else %}К каталогу{% endif %}</a>
+  <a class="back-link" href="{% url 'courses:list' %}">← {% if LANGUAGE_CODE == 'uk' %}До каталогу{% elif LANGUAGE_CODE == 'en' %}Back to courses{% else %}К каталогу{% endif %}</a>
   <div class="form-card">
-    <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ДІЛИСЯ ТЕХНІЧНИМИ ЗНАННЯМИ{% else %}ДЕЛИСЬ ТЕХНИЧЕСКИМИ ЗНАНИЯМИ{% endif %}</span>
-    <h1>{% if LANGUAGE_CODE == 'uk' %}Створи курс{% else %}Создай курс{% endif %}</h1>
-    <p class="form-intro">{% if LANGUAGE_CODE == 'uk' %}Структуруй уроки й допоможи іншим зробити наступний крок у програмуванні.{% else %}Составь план уроков и помоги другим сделать следующий шаг в программировании.{% endif %}</p>
+    <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ДІЛИСЯ ТЕХНІЧНИМИ ЗНАННЯМИ{% elif LANGUAGE_CODE == 'en' %}SHARE WHAT YOU KNOW{% else %}ДЕЛИСЬ ТЕХНИЧЕСКИМИ ЗНАНИЯМИ{% endif %}</span>
+    <h1>{% if LANGUAGE_CODE == 'uk' %}Створи курс{% elif LANGUAGE_CODE == 'en' %}Create a course{% else %}Создай курс{% endif %}</h1>
+    <p class="form-intro">{% if LANGUAGE_CODE == 'uk' %}Структуруй уроки й допоможи іншим зробити наступний крок у програмуванні.{% elif LANGUAGE_CODE == 'en' %}Organize your lessons and help others take the next step in programming.{% else %}Составь план уроков и помоги другим сделать следующий шаг в программировании.{% endif %}</p>
     <form method="post" class="course-form">
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
@@ -18,7 +18,7 @@
           {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
         </div>
       {% endfor %}
-      <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Опублікувати курс{% else %}Опубликовать курс{% endif %} <span>→</span></button>
+      <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Опублікувати курс{% elif LANGUAGE_CODE == 'en' %}Publish course{% else %}Опубликовать курс{% endif %} <span>→</span></button>
     </form>
   </div>
 </section>
