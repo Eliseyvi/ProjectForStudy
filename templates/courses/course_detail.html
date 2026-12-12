@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} — LinguaLab{% endblock %}
+{% block content %}
+<section class="detail-wrap">
+  <a class="back-link" href="{% url 'courses:list' %}">← {% if LANGUAGE_CODE == 'uk' %}До каталогу{% else %}К каталогу{% endif %}</a>
+  <div class="detail-hero">
+    <div class="detail-hero-copy">
+      <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ТВІЙ НАСТУПНИЙ ПРОЄКТ ПОЧИНАЄТЬСЯ ТУТ{% else %}ТВОЙ СЛЕДУЮЩИЙ ПРОЕКТ НАЧИНАЕТСЯ ЗДЕСЬ{% endif %}</span>
+      <div class="detail-subject">{{ course.subject }} <span>·</span> {% if LANGUAGE_CODE == 'uk' %}програмування{% else %}программирование{% endif %}</div>
+      <h1>{{ course.title }}</h1>
+      <p class="detail-description">{{ course.description }}</p>
+      <div class="detail-meta">
+        <span class="level-pill level-{{ course.level }}">{% if course.level == 'beginner' %}{% if LANGUAGE_CODE == 'uk' %}Початковий рівень{% else %}Начальный уровень{% endif %}{% elif course.level == 'intermediate' %}{% if LANGUAGE_CODE == 'uk' %}Середній рівень{% else %}Средний уровень{% endif %}{% else %}{% if LANGUAGE_CODE == 'uk' %}Просунутий рівень{% else %}Продвинутый уровень{% endif %}{% endif %}</span>
+        <span>◷ &nbsp;{{ course.duration_hours }} {% if LANGUAGE_CODE == 'uk' %}годин навчання{% else %}часов обучения{% endif %}</span>
+      </div>
+    </div>
+    <div class="detail-language-mark">{{ course.subject|slice:":1" }}</div>
+  </div>
+  <div class="detail-columns">
+    <div class="curriculum-panel">
+      <div class="panel-heading"><div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}КРОК ЗА КРОКОМ{% else %}ШАГ ЗА ШАГОМ{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Програма курсу{% else %}Программа курса{% endif %}</h2></div><span class="lesson-total">{{ course.outline.splitlines|length }} {% if LANGUAGE_CODE == 'uk' %}уроків{% else %}уроков{% endif %}</span></div>
+      <ol class="lesson-list">
+        {% for line in course.outline.splitlines %}
+          {% if line %}<li><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ line }}</span><span class="lesson-check">✓</span></li>{% endif %}
+        {% empty %}
+          <li>{% if LANGUAGE_CODE == 'uk' %}План курсу скоро з'явиться.{% else %}План курса скоро появится.{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <aside class="practice-panel">
+      <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПОЧНИ З ЦЬОГО{% else %}НАЧНИ С ЭТОГО{% endif %}</span>
+      <h2>{% if LANGUAGE_CODE == 'uk' %}Твій перший код{% else %}Твой первый код{% endif %}</h2>
+      <p>{% if LANGUAGE_CODE == 'uk' %}Кожен великий проєкт починається з маленького кроку.{% else %}Каждый большой проект начинается с маленького шага.{% endif %}</p>
+      {% if course.code_example %}<pre class="example-code"><code>{{ course.code_example }}</code></pre>{% else %}<div class="example-placeholder">{% if LANGUAGE_CODE == 'uk' %}Додай власний приклад коду до цього курсу.{% else %}Добавь свой пример кода к этому курсу.{% endif %}</div>{% endif %}
+      <a class="button button-primary practice-button" href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Обрати інший курс{% else %}Выбрать другой курс{% endif %}<span>→</span></a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

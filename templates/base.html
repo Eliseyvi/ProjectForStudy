@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>{% block title %}LinguaLab{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'courses/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'courses:list' %}"><span class="brand-mark">L</span> LinguaLab</a>
+    <nav class="nav-links" aria-label="{% if LANGUAGE_CODE == 'uk' %}Головна навігація{% else %}Главная навигация{% endif %}">
+      <a href="{% url 'courses:list' %}">{% if LANGUAGE_CODE == 'uk' %}Курси{% else %}Курсы{% endif %}</a>
+      <a class="nav-create" href="{% url 'courses:create' %}">＋ {% if LANGUAGE_CODE == 'uk' %}Створити курс{% else %}Создать курс{% endif %}</a>
+      <form class="language-switch" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="language" aria-label="{% if LANGUAGE_CODE == 'uk' %}Мова інтерфейсу{% else %}Язык интерфейса{% endif %}" onchange="this.form.submit()">
+          <option value="ru" {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>RU</option>
+          <option value="uk" {% if LANGUAGE_CODE == 'uk' %}selected{% endif %}>UK</option>
+        </select>
+      </form>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>LinguaLab</span>
+    <span>{% if LANGUAGE_CODE == 'uk' %}Навчайся. Створюй. Ділись.{% else %}Учись. Создавай. Делись.{% endif %}</span>
+  </footer>
+</body>
+</html>
