@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Course
+from .models import Assignment, Course, Lesson, Quiz, QuizQuestion
 
 
 class CourseForm(forms.ModelForm):
@@ -85,3 +85,109 @@ class CourseForm(forms.ModelForm):
             if language_code == "en"
             else "Какие навыки получат ученики?"
         )
+
+
+class LessonForm(forms.ModelForm):
+    class Meta:
+        model = Lesson
+        fields = ["title", "content", "order"]
+        widgets = {
+            "title": forms.TextInput(attrs={"maxlength": 150}),
+            "content": forms.Textarea(attrs={"rows": 8}),
+            "order": forms.NumberInput(attrs={"min": 1}),
+        }
+
+    def __init__(self, *args, language_code="ru", **kwargs):
+        super().__init__(*args, **kwargs)
+        labels = {
+            "ru": ("Название урока", "Материал урока", "Порядок"),
+            "uk": ("Назва уроку", "Матеріал уроку", "Порядок"),
+            "en": ("Lesson title", "Lesson content", "Order"),
+        }
+        help_texts = {
+            "ru": "Текст, объяснения и примеры кода.",
+            "uk": "Текст, пояснення та приклади коду.",
+            "en": "Lesson text, explanations, and code examples.",
+        }
+        title, content, order = labels.get(language_code, labels["ru"])
+        self.fields["title"].label = title
+        self.fields["content"].label = content
+        self.fields["content"].help_text = help_texts.get(language_code, help_texts["ru"])
+        self.fields["order"].label = order
+
+
+class AssignmentForm(forms.ModelForm):
+    class Meta:
+        model = Assignment
+        fields = ["title", "instructions", "starter_code", "order"]
+        widgets = {
+            "title": forms.TextInput(attrs={"maxlength": 150}),
+            "instructions": forms.Textarea(attrs={"rows": 6}),
+            "starter_code": forms.Textarea(attrs={"rows": 6, "spellcheck": "false"}),
+            "order": forms.NumberInput(attrs={"min": 1}),
+        }
+
+    def __init__(self, *args, language_code="ru", **kwargs):
+        super().__init__(*args, **kwargs)
+        labels = {
+            "ru": ("Название задания", "Условие задания", "Стартовый код", "Порядок"),
+            "uk": ("Назва завдання", "Умова завдання", "Стартовий код", "Порядок"),
+            "en": ("Assignment title", "Instructions", "Starter code", "Order"),
+        }
+        title, instructions, code, order = labels.get(language_code, labels["ru"])
+        for field, label in zip(self.fields.values(), labels.get(language_code, labels["ru"])):
+            field.label = label
+        self.fields["title"].label = title
+        self.fields["instructions"].label = instructions
+        self.fields["starter_code"].label = code
+        self.fields["order"].label = order
+
+
+class QuizForm(forms.ModelForm):
+    class Meta:
+        model = Quiz
+        fields = ["title", "description"]
+        widgets = {
+            "title": forms.TextInput(attrs={"maxlength": 150}),
+            "description": forms.Textarea(attrs={"rows": 3}),
+        }
+
+    def __init__(self, *args, language_code="ru", **kwargs):
+        super().__init__(*args, **kwargs)
+        labels = {
+            "ru": ("Название квиза", "Описание"),
+            "uk": ("Назва квізу", "Опис"),
+            "en": ("Quiz title", "Description"),
+        }
+        self.fields["title"].label, self.fields["description"].label = labels.get(
+            language_code, labels["ru"]
+        )
+
+
+class QuizQuestionForm(forms.ModelForm):
+    class Meta:
+        model = QuizQuestion
+        fields = [
+            "prompt",
+            "option_a",
+            "option_b",
+            "option_c",
+            "option_d",
+            "correct_option",
+            "order",
+        ]
+        widgets = {
+            "prompt": forms.Textarea(attrs={"rows": 3}),
+            "order": forms.NumberInput(attrs={"min": 1}),
+        }
+
+    def __init__(self, *args, language_code="ru", **kwargs):
+        super().__init__(*args, **kwargs)
+        labels = {
+            "ru": ("Вопрос", "Вариант A", "Вариант B", "Вариант C", "Вариант D", "Правильный ответ", "Порядок"),
+            "uk": ("Питання", "Варіант A", "Варіант B", "Варіант C", "Варіант D", "Правильна відповідь", "Порядок"),
+            "en": ("Question", "Option A", "Option B", "Option C", "Option D", "Correct answer", "Order"),
+        }
+        field_labels = labels.get(language_code, labels["ru"])
+        for name, label in zip(self.fields, field_labels):
+            self.fields[name].label = label

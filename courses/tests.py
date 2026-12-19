@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Course
+from .models import Assignment, Course, Lesson, Quiz, QuizQuestion
 
 
 class CourseCatalogTests(TestCase):
@@ -97,7 +97,7 @@ class CourseCatalogTests(TestCase):
             HTTP_ACCEPT_LANGUAGE="en",
         )
         self.assertContains(response, "Back to courses")
-        self.assertContains(response, "Course outline")
+        self.assertContains(response, "Course lessons")
         self.assertContains(response, "Your first code")
 
     def test_course_form_rejects_non_programming_subjects(self):
@@ -119,3 +119,75 @@ class CourseCatalogTests(TestCase):
     def test_unknown_course_returns_404(self):
         response = self.client.get(reverse("courses:detail", kwargs={"pk": 9999}))
         self.assertEqual(response.status_code, 404)
+
+    def test_course_lesson_assignment_quiz_and_scored_attempt_flow(self):
+        lesson_response = self.client.post(
+            reverse("courses:lesson_create", kwargs={"course_pk": self.python_course.pk}),
+            {
+                "title": "Python variables",
+                "content": "Learn variables.",
+                "order": 1,
+            },
+        )
+        lesson = Lesson.objects.get(title="Python variables")
+        self.assertRedirects(lesson_response, lesson.get_absolute_url())
+        self.assertContains(self.client.get(self.python_course.get_absolute_url()), "Python variables")
+
+        assignment_response = self.client.post(
+            reverse("courses:assignment_create", kwargs={"lesson_pk": lesson.pk}),
+            {
+                "title": "Create a greeting",
+                "instructions": "Write a program that greets the user.",
+                "starter_code": 'name = ""',
+                "order": 1,
+            },
+        )
+        self.assertRedirects(assignment_response, lesson.get_absolute_url())
+        self.assertTrue(Assignment.objects.filter(lesson=lesson).exists())
+
+        quiz_response = self.client.post(
+            reverse("courses:quiz_create", kwargs={"lesson_pk": lesson.pk}),
+            {"title": "Variables quiz", "description": "Check the basics."},
+        )
+        quiz = Quiz.objects.get(lesson=lesson)
+        self.assertRedirects(quiz_response, quiz.get_absolute_url())
+
+        question_response = self.client.post(
+            quiz.get_absolute_url(),
+            {
+                "action": "add_question",
+                "prompt": "Which keyword declares a constant in Python?",
+                "option_a": "let",
+                "option_b": "const",
+                "option_c": "There is no const keyword",
+                "option_d": "static",
+                "correct_option": "C",
+                "order": 1,
+            },
+        )
+        self.assertRedirects(question_response, quiz.get_absolute_url())
+        question = QuizQuestion.objects.get(quiz=quiz)
+
+        result_response = self.client.post(
+            quiz.get_absolute_url(),
+            {"action": "submit_quiz", f"question_{question.pk}": "C"},
+            HTTP_ACCEPT_LANGUAGE="en",
+        )
+        self.assertContains(result_response, "Your score: 1 out of 1")
+        self.assertContains(result_response, "Which keyword declares a constant in Python?")
+
+    def test_creating_quiz_again_opens_existing_quiz(self):
+        lesson = Lesson.objects.create(
+            course=self.python_course,
+            title="Functions",
+            content="Learn functions.",
+            order=1,
+        )
+        first_quiz = Quiz.objects.create(lesson=lesson, title="Functions quiz")
+        response = self.client.post(
+            reverse("courses:quiz_create", kwargs={"lesson_pk": lesson.pk}),
+            {"title": "Duplicate quiz", "description": ""},
+        )
+        self.assertRedirects(response, first_quiz.get_absolute_url())
+        self.assertEqual(Quiz.objects.filter(lesson=lesson).count(), 1)
+        self.assertTrue(Quiz.objects.filter(pk=first_quiz.pk).exists())

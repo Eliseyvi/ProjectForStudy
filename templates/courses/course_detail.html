@@ -17,15 +17,35 @@
     <div class="detail-language-mark">{{ course.subject|slice:":1" }}</div>
   </div>
   <div class="detail-columns">
-    <div class="curriculum-panel">
-      <div class="panel-heading"><div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}КРОК ЗА КРОКОМ{% elif LANGUAGE_CODE == 'en' %}STEP BY STEP{% else %}ШАГ ЗА ШАГОМ{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Програма курсу{% elif LANGUAGE_CODE == 'en' %}Course outline{% else %}Программа курса{% endif %}</h2></div><span class="lesson-total">{{ course.outline.splitlines|length }} {% if LANGUAGE_CODE == 'uk' %}уроків{% elif LANGUAGE_CODE == 'en' %}lessons{% else %}уроков{% endif %}</span></div>
-      <ol class="lesson-list">
-        {% for line in course.outline.splitlines %}
-          {% if line %}<li><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ line }}</span><span class="lesson-check">✓</span></li>{% endif %}
-        {% empty %}
-          <li>{% if LANGUAGE_CODE == 'uk' %}План курсу скоро з'явиться.{% elif LANGUAGE_CODE == 'en' %}The course outline is coming soon.{% else %}План курса скоро появится.{% endif %}</li>
-        {% endfor %}
-      </ol>
+  <div class="curriculum-panel">
+    <div class="panel-heading">
+      <div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}КРОК ЗА КРОКОМ{% elif LANGUAGE_CODE == 'en' %}STEP BY STEP{% else %}ШАГ ЗА ШАГОМ{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Уроки курсу{% elif LANGUAGE_CODE == 'en' %}Course lessons{% else %}Уроки курса{% endif %}</h2></div>
+      <span class="lesson-total">{{ lessons|length }} {% if LANGUAGE_CODE == 'uk' %}уроків{% elif LANGUAGE_CODE == 'en' %}lessons{% else %}уроков{% endif %}</span>
+    </div>
+    {% if lessons %}
+    <ol class="lesson-list">
+      {% for lesson in lessons %}
+      <li class="lesson-list-item">
+        <a class="lesson-number" href="{{ lesson.get_absolute_url }}">{{ forloop.counter|stringformat:"02d" }}</a>
+        <a href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a>
+        <span class="lesson-check">→</span>
+        <small class="lesson-contents">
+          {{ lesson.assignments.count }} {% if LANGUAGE_CODE == 'uk' %}завдань{% elif LANGUAGE_CODE == 'en' %}assignments{% else %}заданий{% endif %}
+          {% if lesson.quiz %} · {% if LANGUAGE_CODE == 'uk' %}є квіз{% elif LANGUAGE_CODE == 'en' %}quiz{% else %}есть квиз{% endif %}{% endif %}
+        </small>
+      </li>
+      {% endfor %}
+    </ol>
+    {% elif course.outline %}
+    <ol class="lesson-list">
+      {% for line in course.outline.splitlines %}
+        {% if line %}<li><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ line }}</span><span class="lesson-check">·</span></li>{% endif %}
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="lesson-empty">{% if LANGUAGE_CODE == 'uk' %}У курсі ще немає уроків. Додай перший!{% elif LANGUAGE_CODE == 'en' %}There are no lessons yet. Add the first one!{% else %}В курсе пока нет уроков. Добавь первый!{% endif %}</p>
+    {% endif %}
+    <a class="button button-primary add-lesson-link" href="{% url 'courses:lesson_create' course.pk %}">＋ {% if LANGUAGE_CODE == 'uk' %}Додати урок{% elif LANGUAGE_CODE == 'en' %}Add a lesson{% else %}Добавить урок{% endif %}</a>
     </div>
     <aside class="practice-panel">
       <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПОЧНИ З ЦЬОГО{% elif LANGUAGE_CODE == 'en' %}GET STARTED{% else %}НАЧНИ С ЭТОГО{% endif %}</span>

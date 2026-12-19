@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} — LinguaLab{% endblock %}
+{% block content %}
+<section class="detail-wrap">
+  <a class="back-link" href="{{ quiz.lesson.get_absolute_url }}">← {{ quiz.lesson.title }}</a>
+  <div class="form-card quiz-card">
+    <span class="eyebrow">{{ quiz.lesson.course.subject }} · {% if LANGUAGE_CODE == 'uk' %}КВІЗ{% elif LANGUAGE_CODE == 'en' %}QUIZ{% else %}КВИЗ{% endif %}</span>
+    <h1>{{ quiz.title }}</h1>
+    {% if quiz.description %}<p class="form-intro">{{ quiz.description }}</p>{% endif %}
+    {% if result %}
+    <div class="quiz-result">
+      <strong>{% if LANGUAGE_CODE == 'uk' %}Результат: {{ result.score }} з {{ result.total }}{% elif LANGUAGE_CODE == 'en' %}Your score: {{ result.score }} out of {{ result.total }}{% else %}Результат: {{ result.score }} из {{ result.total }}{% endif %}</strong>
+      <ul>
+        {% for answer in result.answers %}
+        <li class="{% if answer.correct %}answer-correct{% else %}answer-wrong{% endif %}">
+          {{ answer.question.prompt }}
+          {% if not answer.correct %}<span>{% if LANGUAGE_CODE == 'uk' %}Правильна відповідь{% elif LANGUAGE_CODE == 'en' %}Correct answer{% else %}Правильный ответ{% endif %}: {{ answer.question.correct_option }} — {% if answer.question.correct_option == 'A' %}{{ answer.question.option_a }}{% elif answer.question.correct_option == 'B' %}{{ answer.question.option_b }}{% elif answer.question.correct_option == 'C' %}{{ answer.question.option_c }}{% else %}{{ answer.question.option_d }}{% endif %}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if questions %}
+    <form method="post" class="quiz-attempt-form">
+      {% csrf_token %}<input type="hidden" name="action" value="submit_quiz">
+      {% for question in questions %}
+      <fieldset class="quiz-question">
+        <legend><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ question.prompt }}</legend>
+        {% for option, text in question.options %}
+        <label class="quiz-option"><input type="radio" name="question_{{ question.pk }}" value="{{ option }}"><span><b>{{ option }}</b>{{ text }}</span></label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+      <button class="button button-primary" type="submit">{% if LANGUAGE_CODE == 'uk' %}Перевірити відповіді{% elif LANGUAGE_CODE == 'en' %}Check answers{% else %}Проверить ответы{% endif %}<span>→</span></button>
+    </form>
+    {% else %}
+    <p class="lesson-empty">{% if LANGUAGE_CODE == 'uk' %}У квізі ще немає питань. Додай перше нижче.{% elif LANGUAGE_CODE == 'en' %}This quiz has no questions yet. Add the first one below.{% else %}В квизе пока нет вопросов. Добавь первый ниже.{% endif %}</p>
+    {% endif %}
+
+    <details class="management-panel quiz-question-management">
+      <summary>{% if LANGUAGE_CODE == 'uk' %}＋ Додати питання{% elif LANGUAGE_CODE == 'en' %}＋ Add a question{% else %}＋ Добавить вопрос{% endif %}</summary>
+      <form class="course-form management-form" method="post">
+        {% csrf_token %}<input type="hidden" name="action" value="add_question">
+        {% for field in question_form %}
+        <div class="form-field {% if field.name == 'prompt' %}wide-field{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        {% endfor %}
+        <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Зберегти питання{% elif LANGUAGE_CODE == 'en' %}Save question{% else %}Сохранить вопрос{% endif %}</button>
+      </form>
+    </details>
+  </div>
+</section>
+{% endblock %}

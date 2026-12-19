@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ form_title }} — LinguaLab{% endblock %}
+{% block content %}
+<section class="form-wrap">
+  <a class="back-link" href="{{ course.get_absolute_url }}">← {{ course.title }}</a>
+  <div class="form-card">
+    <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}НОВИЙ МАТЕРІАЛ{% elif LANGUAGE_CODE == 'en' %}NEW COURSE MATERIAL{% else %}НОВЫЙ МАТЕРИАЛ{% endif %}</span>
+    <h1>{{ form_title }}</h1>
+    <p class="form-intro">{{ course.title }} · {{ course.subject }}</p>
+    <form method="post" class="course-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field {% if field.name == 'content' %}wide-field{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Зберегти урок{% elif LANGUAGE_CODE == 'en' %}Save lesson{% else %}Сохранить урок{% endif %}<span>→</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

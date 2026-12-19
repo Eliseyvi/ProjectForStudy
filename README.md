@@ -4,6 +4,8 @@ LinguaLab is a Django learning platform focused exclusively on programming langu
 
 The starter catalog includes Python, C, JavaScript, Java, C++, and SQL. Courses can also cover C#, TypeScript, Go, Rust, PHP, Ruby, Swift, or Kotlin.
 
+Each course can contain ordered lessons. Lessons support assignments with instructions and starter code, plus a multiple-choice quiz with scored attempts. Lessons and assessments can be created from their course pages or managed in Django admin.
+
 If upgrading an existing checkout, run `python manage.py migrate` to remove previously seeded natural-language courses and update the catalog.
 
 ## Run locally

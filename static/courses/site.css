@@ -108,3 +108,53 @@ main { min-height: calc(100vh - 138px); }
   .curriculum-panel, .practice-panel { padding: 19px; }.form-card { padding: 27px 21px; }.form-card h1 { font-size: 27px; }.course-form { grid-template-columns: 1fr; }.form-field, .form-field:first-child, .form-field:nth-child(5), .form-field:nth-child(6), .code-field, .submit-button { grid-column: 1; }
   .site-footer { gap: 12px; padding: 17px 5vw; font-size: 9px; }
 }
+.lesson-list-item { grid-template-columns: 27px 1fr 18px !important; }
+.lesson-list-item>a:nth-child(2) { color: #46534a; font-size: 11px; font-weight: 650; }
+.lesson-list-item>a:nth-child(2):hover { color: #5d8a35; }
+.lesson-contents { grid-column: 2 / -1; margin: -8px 0 9px; color: #89958b; font-size: 9px; }
+.lesson-empty { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.add-lesson-link { margin-top: 16px; }
+.lesson-page-hero { padding: 31px 35px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.lesson-page-hero .eyebrow { color: #739a4d; }
+.lesson-page-hero h1 { margin: 10px 0 18px; font-size: 30px; letter-spacing: -1px; }
+.lesson-content { color: #556259; font-size: 12px; line-height: 1.85; overflow-wrap: anywhere; }
+.lesson-content p:last-child { margin-bottom: 0; }
+.lesson-material-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 15px; margin-top: 15px; align-items: start; }
+.assignment-card { padding: 14px 0; border-top: 1px solid #eef1ed; }
+.assignment-card h3 { margin: 0 0 8px; font-size: 13px; }
+.assignment-card .example-code { margin-bottom: 0; }
+.management-panel { margin-top: 17px; padding-top: 13px; border-top: 1px solid #e8ede7; }
+.management-panel summary { color: #4b702f; font-size: 10px; font-weight: 750; cursor: pointer; list-style: none; }
+.management-panel summary::-webkit-details-marker { display: none; }
+.management-panel summary:after { float: right; content: "+"; font-size: 15px; line-height: 10px; }
+.management-panel[open] summary:after { content: "−"; }
+.management-form { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+.management-form .wide-field, .management-form .submit-button { grid-column: 1 / -1; }
+.management-form .submit-button { justify-self: start; }
+.lesson-quiz-panel .eyebrow { color: #72984e; }
+.lesson-quiz-panel>p { color: #75816f; font-size: 10px; line-height: 1.7; }
+.lesson-quiz-panel .management-panel { border-color: #dce8d1; }
+.quiz-card { max-width: 790px; margin: 0 auto; }
+.quiz-card>.eyebrow { color: #739a4d; }
+.quiz-card h1 { margin: 9px 0 8px; font-size: 29px; letter-spacing: -1px; }
+.quiz-attempt-form { display: grid; gap: 13px; }
+.quiz-question { min-width: 0; margin: 0; padding: 17px; border: 1px solid #e8ede7; border-radius: 9px; }
+.quiz-question legend { max-width: 100%; padding: 0 5px 0 0; color: #303d34; font-size: 12px; font-weight: 750; line-height: 1.6; }
+.quiz-question legend span { margin-right: 9px; color: #7ca450; font: 10px var(--mono); }
+.quiz-option { display: flex; align-items: center; gap: 9px; margin-top: 8px; padding: 9px; border: 1px solid #edf0ea; border-radius: 7px; color: #58645b; font-size: 10px; line-height: 1.5; cursor: pointer; }
+.quiz-option:has(input:checked) { border-color: #b7d99a; background: #f5faef; }
+.quiz-option input { accent-color: #7da64f; }
+.quiz-option b { margin-right: 7px; color: #719449; font-family: var(--mono); }
+.quiz-result { margin: 20px 0; padding: 15px; border: 1px solid #e1ead9; border-radius: 9px; background: #f7faF3; }
+.quiz-result>strong { font-size: 14px; }
+.quiz-result ul { display: grid; gap: 7px; margin: 12px 0 0; padding-left: 18px; font-size: 10px; }
+.answer-correct::marker { color: #5b9b37; }.answer-wrong::marker { color: #c55d58; }
+.quiz-result li span { display: block; margin-top: 4px; color: #718078; }
+.quiz-question-management { margin-top: 25px; padding-top: 18px; }
+@media (max-width: 560px) {
+  .lesson-page-hero { padding: 25px 20px; }.lesson-page-hero h1 { font-size: 25px; }
+  .lesson-material-grid { grid-template-columns: 1fr; }
+  .management-form { grid-template-columns: 1fr; }
+  .management-form .wide-field, .management-form .submit-button { grid-column: 1; }
+  .quiz-question { padding: 13px; }
+}

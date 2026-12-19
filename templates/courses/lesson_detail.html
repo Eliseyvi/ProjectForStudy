@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} — {{ lesson.course.title }}{% endblock %}
+{% block content %}
+<section class="detail-wrap">
+  <a class="back-link" href="{{ lesson.course.get_absolute_url }}">← {{ lesson.course.title }}</a>
+  <div class="lesson-page-hero">
+    <span class="eyebrow">{{ lesson.course.subject }} · {% if LANGUAGE_CODE == 'uk' %}УРОК{% elif LANGUAGE_CODE == 'en' %}LESSON{% else %}УРОК{% endif %} {{ lesson.order }}</span>
+    <h1>{{ lesson.title }}</h1>
+    <div class="lesson-content">{{ lesson.content|linebreaks }}</div>
+  </div>
+
+  <div class="lesson-material-grid">
+    <section class="curriculum-panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПРАКТИКА{% elif LANGUAGE_CODE == 'en' %}PRACTICE{% else %}ПРАКТИКА{% endif %}</span><h2>{% if LANGUAGE_CODE == 'uk' %}Завдання{% elif LANGUAGE_CODE == 'en' %}Assignments{% else %}Задания{% endif %}</h2></div>
+        <span class="lesson-total">{{ lesson.assignments.count }}</span>
+      </div>
+      {% for assignment in lesson.assignments.all %}
+      <article class="assignment-card">
+        <h3>{{ assignment.order }}. {{ assignment.title }}</h3>
+        <div class="lesson-content">{{ assignment.instructions|linebreaks }}</div>
+        {% if assignment.starter_code %}<pre class="example-code"><code>{{ assignment.starter_code }}</code></pre>{% endif %}
+      </article>
+      {% empty %}
+      <p class="lesson-empty">{% if LANGUAGE_CODE == 'uk' %}Завдань поки немає.{% elif LANGUAGE_CODE == 'en' %}No assignments yet.{% else %}Заданий пока нет.{% endif %}</p>
+      {% endfor %}
+      <details class="management-panel">
+        <summary>{% if LANGUAGE_CODE == 'uk' %}＋ Додати завдання{% elif LANGUAGE_CODE == 'en' %}＋ Add an assignment{% else %}＋ Добавить задание{% endif %}</summary>
+        <form class="course-form management-form" method="post" action="{% url 'courses:assignment_create' lesson.pk %}">
+          {% csrf_token %}
+          {% for field in assignment_form %}
+          <div class="form-field {% if field.name == 'instructions' or field.name == 'starter_code' %}wide-field{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+            {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </div>
+          {% endfor %}
+          <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Зберегти завдання{% elif LANGUAGE_CODE == 'en' %}Save assignment{% else %}Сохранить задание{% endif %}</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="practice-panel lesson-quiz-panel">
+      <span class="eyebrow">{% if LANGUAGE_CODE == 'uk' %}ПЕРЕВІР СЕБЕ{% elif LANGUAGE_CODE == 'en' %}CHECK YOUR KNOWLEDGE{% else %}ПРОВЕРЬ СЕБЯ{% endif %}</span>
+      <h2>{% if LANGUAGE_CODE == 'uk' %}Квіз до уроку{% elif LANGUAGE_CODE == 'en' %}Lesson quiz{% else %}Квиз к уроку{% endif %}</h2>
+      {% if quiz %}
+        <p>{{ quiz.title }}</p>
+        <a class="button button-primary practice-button" href="{{ quiz.get_absolute_url }}">{% if LANGUAGE_CODE == 'uk' %}Відкрити квіз{% elif LANGUAGE_CODE == 'en' %}Open quiz{% else %}Открыть квиз{% endif %}<span>→</span></a>
+      {% else %}
+        <p>{% if LANGUAGE_CODE == 'uk' %}Створи квіз і додай питання з варіантами відповідей.{% elif LANGUAGE_CODE == 'en' %}Create a quiz and add multiple-choice questions.{% else %}Создай квиз и добавь вопросы с вариантами ответов.{% endif %}</p>
+        <details class="management-panel">
+          <summary>{% if LANGUAGE_CODE == 'uk' %}＋ Створити квіз{% elif LANGUAGE_CODE == 'en' %}＋ Create a quiz{% else %}＋ Создать квиз{% endif %}</summary>
+          <form class="course-form management-form" method="post" action="{% url 'courses:quiz_create' lesson.pk %}">
+            {% csrf_token %}
+            {% if quiz_form.non_field_errors %}<div class="form-errors">{{ quiz_form.non_field_errors }}</div>{% endif %}
+            {% for field in quiz_form %}
+            <div class="form-field wide-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>
+            {% endfor %}
+            <button class="button button-primary submit-button" type="submit">{% if LANGUAGE_CODE == 'uk' %}Створити квіз{% elif LANGUAGE_CODE == 'en' %}Create quiz{% else %}Создать квиз{% endif %}</button>
+          </form>
+        </details>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}
